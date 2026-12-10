@@ -1,45 +1,56 @@
-# This is a basic workflow to help you get started with Actions
+
+# Basic GitHub Actions workflow
 
 name: CI new pipeline
 
-# Controls when the workflow will run
+# Trigger workflow
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  pull_request:
+    branches: ["main"]
+
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+# Jobs
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
+    # Steps
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+      # 1. Checkout source code
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
+      # 2. Display current date
+      - name: Display date
         run: date
 
-      # Runs a set of commands using the runners shell
+      # 3. Calculator
       - name: Calculator
-  run: |
-    echo "Addition:"
-    echo $((10 + 20))
+        run: |
+          echo "Starting calculator..."
 
-    echo "Subtraction:"
-    echo $((20 - 10))
+          a=100
+          b=50
 
-    echo "Multiplication:"
-    echo $((10 * 5))
+          echo "First number: $a"
+          echo "Second number: $b"
 
-    echo "Division:"
-    echo $((20 / 5))
+          result=$((a + b))
+          echo "Addition result: $result"
+
+          result=$((a - b))
+          echo "Subtraction result: $result"
+
+          result=$((a * b))
+          echo "Multiplication result: $result"
+
+          result=$((a / b))
+          echo "Division result: $result"
+
+      # 4. Completion message
+      - name: Pipeline completed
+        run: echo "GitHub Actions pipeline completed successfully!"
